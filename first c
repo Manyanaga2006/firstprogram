@@ -1,0 +1,55 @@
+#include<stdio.h>
+#include<stdlib.h>
+#inclulde<string.h>
+struct calender_day
+{
+    char* dayname;
+    int date;
+    char* activity;
+};
+void create(struct calender_daycalender[7])
+{
+    int i;
+    for(i=0;i<7;i++)
+    {
+calender[i].dayname=(char*)malloc(20);
+calender[i].activity=(char*)malloc(100);
+    }
+}
+void read(struct calender_daycalender[7])
+{
+    int i;
+    for(i=0;i<7;i++)
+    {
+print("Enter name of the day %d:",i+1);
+scanf("%s",calender[i].dayname);
+print("Enter the date of the day;");
+scanf("%d",&calender[i].activity);
+scanf("%s",calender[i].activity);
+    }
+}
+void display(struct calender_daycalender[7])
+{
+    int i;
+printf("Activity detailsfor the week:\n");
+    for(i=0;i<7;i++)
+    {
+printf("Dyname:%s\t",calender[i].dayname);
+printf("Date:%d\t",calender[i].date);
+printf("Activity:%s\n",calender[i].activity);
+    }
+}
+int main()
+{
+    int i;
+    struct calender_daycalender[7];
+    create(calender);
+    read(calender);
+    display(calender);
+    for(i=0;i<7;i++)
+    {
+        free(calender[i].dayname);
+        free(calender[i].activity);
+    }
+    return 0;
+}
